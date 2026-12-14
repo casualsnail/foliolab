@@ -1,5 +1,45 @@
 {
   "archives": [],
+  "supplements": [
+    {
+      "id": "d-extra-wechat",
+      "added": "2026-12-14",
+      "published": null,
+      "title": "设计师主动发起的改版，怎么讲清优先级？",
+      "summary": "腾讯 ISUX 的设计师在《过去的未来：成为用户体验设计师》中回顾了团队如何推动改版。他们通过设计走查、工作坊和用户访谈发现问题，按严重程度给问题打分，再把改动分到不同版本去做。",
+      "action": "挑一次你推动的改版，列出两个当时发现的问题。用一条用户反馈解释为什么先改其中一个，另一个推迟到何时。",
+      "source": "腾讯 ISUX",
+      "url": "https://mp.weixin.qq.com/s/_-S-BbLgbGcGP_Vt8tQ_dw",
+      "alternate": "https://www.woshipm.com/pd/3475251.html",
+      "role": "ux",
+      "category": "设计方法"
+    },
+    {
+      "id": "d-extra-youtube",
+      "added": "2026-12-14",
+      "published": "2026-02-09",
+      "title": "结账流程改版，为什么可以只讲送礼这一步？",
+      "summary": "Sarah Doody 与 Shopify 设计招聘人员 Jared Tredly 讨论了怎样用小案例展示设计判断。视频 27:00 进入这个话题。比如送礼时，付款人和收礼人的地址不同，设计师要让人看懂该填谁的地址，还要考虑系统能支持哪些改动。",
+      "action": "从一次大改版里选一个关键交互，并排放上修改前后的截图。标出一个技术限制，说明它如何影响你的选择。",
+      "source": "Sarah Doody",
+      "url": "https://www.youtube.com/watch?v=7h8sJ1yh6A8&t=1620s",
+      "alternate": "https://www.careerstrategylab.com/podcasts/what-a-shopify-design-recruiter-looks-for-in-a-ux-portfolio/",
+      "role": "ux",
+      "category": "作品集"
+    },
+    {
+      "id": "d-extra-podcast",
+      "added": "2026-12-14",
+      "published": "2021-11-29",
+      "title": "蚂蚁设计师看作品集时，怎样判断你的专业深度？",
+      "summary": "《设计西柚会》邀请蚂蚁集团国际设计团队的面试官和新人聊秋招。节目在 26:28 谈到如何核实作品的真实性，30:50 讨论为什么面试官看重应聘者钻研得最深的一项能力，53:59 谈面试前怎样了解目标团队。",
+      "action": "准备一页能说明个人贡献的过程稿，把原始问题、落选草图和你亲手修改的版本放在一起，用一分钟讲清取舍。",
+      "source": "设计西柚会 · Vol.1",
+      "url": "https://www.xiaoyuzhoufm.com/episode/61a31c4d90e462aca0ea128a",
+      "role": "ux",
+      "category": "面试经验"
+    }
+  ],
   "items": [
     {
       "id": "d-20261214-01",

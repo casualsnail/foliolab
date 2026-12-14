@@ -8,7 +8,8 @@
 
 - 导入 PDF 或图片，按岗位检查项目证据，增补逐页说明，保存版本，导出改稿报告。
 - 通过模拟题、追问和答题提示练习。字节跳动、腾讯和小红书专题依据公开资料独立编排，题目均为模拟练习。
-- 按收录日期浏览设计经验，查看原创摘要、实操建议和原始出处。目标是每天新增 10 条不重复的公开资料。原文日期单独展示，无明确日期时留空。
+- 按日期、方向和来源筛选设计经验，查看中文摘要、练习和原始出处。每天目标为 10 条不重复的公开资料，原始发布日期与收录日期单独展示。
+- 直接浏览 [微信公众号文章](https://casualsnail.github.io/foliolab/#library/wechat)、[YouTube 视频](https://casualsnail.github.io/foliolab/#library/youtube) 和 [播客单集](https://casualsnail.github.io/foliolab/#library/podcast)。
 
 ## 数据与隐私
 
