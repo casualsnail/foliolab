@@ -1,0 +1,125 @@
+{
+  "archives": [],
+  "items": [
+    {
+      "id": "d-20261214-01",
+      "added": "2026-12-14",
+      "published": "2026-10-27",
+      "title": "作品集里，怎样讲清你筛掉了哪版 AI 草稿？",
+      "summary": "TCC 翻译情报局的译文建议，把设计师选择方案的依据放进案例。展示 AI 生成的多个布局时，可以从无障碍和理解难度入手，解释哪些元素由工具提出、自己改动了什么，以及为什么定下这一版。",
+      "action": "挑一版落选稿和最终稿，圈出同一个按钮，写清改动前后谁更容易发现它、为什么。",
+      "source": "人人都是产品经理",
+      "url": "https://www.woshipm.com/share/6484794.html",
+      "role": "all",
+      "category": "作品集"
+    },
+    {
+      "id": "d-20261214-02",
+      "added": "2026-12-14",
+      "published": null,
+      "title": "字节产品设计实习面经，AI 原型能直接上线吗？",
+      "summary": "一位应聘字节产品设计实习的作者回忆，展示 AI 项目后，面试官继续问到竞品差异、生成代码能否满足正式交付的要求，以及设计师如何与前端合作。作者在反问时还了解了团队如何评审设计。",
+      "action": "找出原型中一处上线前仍需工程师确认的交互，说明风险、验收方式和分工。",
+      "source": "牛客 · 个人面经",
+      "url": "https://www.nowcoder.com/feed/main/detail/770ef13a04304276bf9725f32822484c?sourceSSR=dynamic",
+      "role": "ux",
+      "category": "面试经验"
+    },
+    {
+      "id": "d-20261214-03",
+      "added": "2026-12-14",
+      "published": "2026-07-17",
+      "title": "腾讯试玩节复盘，怎样把画面变成玩法",
+      "summary": "腾讯设计族回顾了 WeGame 夏日试玩节的制作。设计师把试玩游戏和寻宝故事连在一起，讨论角色动作与任务进度的关系。制作视差效果时，设计师拆分画面图层，用预览工具把调好的参数交给开发同事。",
+      "action": "为活动页挑出一个装饰元素，画出用户操作前后的两个状态，标注它传达的进度。",
+      "source": "优设 · 腾讯设计族",
+      "url": "https://www.uisdc.com/ai-event-design",
+      "role": "creative",
+      "category": "设计方法"
+    },
+    {
+      "id": "d-20261214-04",
+      "added": "2026-12-14",
+      "published": "2026-07-13",
+      "title": "用一个游戏资料页讲清信息层级怎么改",
+      "summary": "作者借小黑盒个人页演示如何缩小改版范围。用户想从游戏平台账户查看已购游戏，途中却被其他游戏的卡片打断。作者据此尝试重新排列账户信息和游戏库，展示从使用动机到结构调整的推理。",
+      "action": "在旧稿上画出读者查找信息的视线路径，圈出一次中断，并用新版线框图说明取舍。",
+      "source": "优设 · 酸梅干超人",
+      "url": "https://www.uisdc.com/portfolio-fix",
+      "role": "ux",
+      "category": "作品集"
+    },
+    {
+      "id": "d-20261214-05",
+      "added": "2026-12-14",
+      "published": "2026-07-02",
+      "title": "快手三农的品牌角色如何兼顾图标与人偶",
+      "summary": "快手运营设计团队为春耕和秋收分别设计了牛、羊两个角色。团队保留平台已有的圆润轮廓和橙色细节，用配色与性格区分角色。两者出现在点赞图标、直播间玩偶和线下活动等不同场景。",
+      "action": "把同一角色缩成按钮图标，再放大到活动人偶尺寸，标出必须保留和可以省略的特征。",
+      "source": "优设 · 快手运营设计",
+      "url": "https://www.uisdc.com/kuaishou-15",
+      "role": "brand",
+      "category": "设计方法"
+    },
+    {
+      "id": "d-20261214-06",
+      "added": "2026-12-14",
+      "published": "2026-12-12",
+      "title": "剧目风格各异，如何让观众一眼认出同一家剧院？",
+      "summary": "Pentagram 为拉霍亚剧院设计视觉系统时，把剧照和人物肖像统一处理成高反差、带颗粒的黑白剪影。每部戏仍能选择自己的标题字体和构图，剧院团队也有一套可复用的搭配规则。",
+      "action": "把三张系列海报并排，遮住标志，请同伴指出能认出同一品牌的两个细节。",
+      "source": "Pentagram",
+      "url": "https://www.pentagram.com/work/la-jolla-playhouse",
+      "role": "brand",
+      "category": "设计方法"
+    },
+    {
+      "id": "d-20261214-07",
+      "added": "2026-12-14",
+      "published": "2026-11-27",
+      "title": "招聘者快速浏览时，项目卡片该写清哪三件事？",
+      "summary": "UXfolio 调研了百余名招聘决策者，受访者中有 65% 首次查看作品集用时不到四分钟。作者建议把与岗位最相关的项目放在前面，卡片上说清做了什么、服务谁、属于哪类产品。",
+      "action": "让朋友只看手机上的项目列表，选出最适合目标岗位的一项，再听听他依据了哪些信息。",
+      "source": "UXfolio",
+      "url": "https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/",
+      "role": "ux",
+      "category": "作品集"
+    },
+    {
+      "id": "d-20261214-08",
+      "added": "2026-12-14",
+      "published": "2026-06-09",
+      "title": "初入行，怎样把自选创意项目讲出深度？",
+      "summary": "Creative Bloq 采访了年轻设计师和招聘者。一名受访者用自己喜欢的精品咖啡品牌改造项目展示整套规范。她能够具体讲清概念如何延伸到不同应用，这也是她愿意在面试中深入介绍的项目。",
+      "action": "给自拟项目标明练习性质，选出一个概念，画出它在包装和动态广告中的两种表达。",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/professional-development/creative-careers/how-to-get-your-first-design-job",
+      "role": "creative",
+      "category": "作品集"
+    },
+    {
+      "id": "d-20261214-09",
+      "added": "2026-12-14",
+      "published": "2026-03-12",
+      "title": "从谷歌地图改版看，如何讲清界面变化的用途？",
+      "summary": "谷歌地图把导航改版放进具体时刻讲解。接近复杂路口时，半透明建筑和智能缩放让前方路线更容易看清。快到目的地时，界面再突出入口和停车位置。每项视觉变化都对应用户即将做的决定。",
+      "action": "从自己的流程里截取三个连续画面，为每张图写下用户下一步要做的选择和界面给出的线索。",
+      "source": "Google Maps",
+      "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/",
+      "role": "ux",
+      "category": "设计方法"
+    },
+    {
+      "id": "d-20261214-10",
+      "added": "2026-12-14",
+      "published": null,
+      "title": "限时讲一个设计项目，怎样准备两类追问？",
+      "summary": "Atlassian 的设计面试手册介绍了招聘经理环节的十分钟案例讲解与十分钟问答。后续作品集讨论会分别考察产品价值和设计细节，也会追问个人贡献。具体时长与安排只适用于该手册描述的流程。",
+      "action": "为同一个设计决策准备两页备选材料，一页解释业务价值，一页用前后稿解释细节取舍。",
+      "source": "Atlassian",
+      "url": "https://www.atlassian.com/company/careers/resources/interviewing/design",
+      "role": "all",
+      "category": "面试经验"
+    }
+  ]
+}
