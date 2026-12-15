@@ -25,11 +25,15 @@ jobs:
           gh api 'repos/casualsnail/foliolab/contents/daily.json?ref=main' --jq .content | base64 -d > expected.json
           jq -e '(.items | length >= 10) and (.archives | type == "array")' expected.json >/dev/null
           echo "Checking $(jq -r '.items[0].added' expected.json)"
-      - name: Request a build of the configured Pages branch
+      - name: Rebuild the Pages branch if needed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api --method POST repos/casualsnail/foliolab/pages/builds --silent
+          if curl -fsS --max-time 12 "https://casualsnail.github.io/foliolab/daily.json?check=$GITHUB_RUN_ID" -o before.json && cmp -s expected.json before.json; then
+            echo "Pages already has this feed."
+          else
+            gh api --method POST repos/casualsnail/foliolab/pages/builds --silent
+          fi
       - name: Compare public data with the committed feed
         run: |
           set -euo pipefail

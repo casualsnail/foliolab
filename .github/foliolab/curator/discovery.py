@@ -2,6 +2,7 @@
 import json
 import re
 import logging
+from html import unescape
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -60,13 +61,15 @@ def _page(pair):
         title = re.search(r"<title[^>]*>([^<]+)</title>",page,re.I)
         if not title:
             return None
-        title = " ".join(title[1].split())
+        title = unescape(" ".join(title[1].split()))
         body = _body(page)
         if len(body) < 260 or re.search(r"安全验证|验证码|access denied|please enable javascript", title, re.I):
             return None
         if source.startswith("抖音") and not re.search(r"视频文稿|视频字幕",body):
             return None
-        return dict(url=url, source=source, title=title, body=body[:3200], published=None, channel="web")
+        when = re.search(r'"(?:datePublished|publish_at)"\s*:\s*"(\d{4}-\d\d-\d\d)',page)
+        published = date.fromisoformat(when[1]).isoformat() if when else None
+        return dict(url=url, source=source, title=title, body=body[:3200], published=published, channel="web")
     except Exception:
         return None
 
@@ -99,10 +102,31 @@ def _github(day):
     return found
 
 
+def _index(spec):
+    host, path, prefix, label, rotation = spec
+    try:
+        xml = fetch("https://" + host + "/" + path)
+        urls = [u for u in re.findall(r'<loc>([^<>]+)</loc>', xml)
+                if trusted(u) and u.startswith("https://" + host + prefix)]
+        if not urls:
+            return {}
+        if host == 'design.google':
+            urls.reverse()
+        start = (rotation * 2) % len(urls)
+        return {u:label for u in urls[:1]+(urls+urls)[start:start+2]}
+    except Exception:
+        return {}
+
+
 def collect(day):
+    n = date.fromisoformat(day).toordinal()
     with ThreadPoolExecutor(4) as pool:
         gh = pool.submit(_github,day)
         listed = {url: label for pairs in pool.map(_search, QUERIES.items()) for url,label in pairs}
         logging.info("Search returned %d direct links from %d public queries",len(listed),len(QUERIES))
+        indices = [("design.google", "sitemap.xml", "/library/", "Google Design", n),
+                   ("www.pentagram.com", "sitemap_work.xml", "/work/", "Pentagram", n)]
+        for matched in pool.map(_index,indices):
+            listed.update(matched)
         pages = [row for row in pool.map(_page, {**START,**listed}.items()) if row]
         return gh.result() + pages

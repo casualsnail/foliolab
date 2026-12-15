@@ -60,7 +60,9 @@ def clean(row, day):
     title = row["title"]
     if not title or SKIP.search(title) or re.search(r"(ignore (?:all|previous)|忽略以上指令|system prompt)",row["body"],re.I):
         return False
-    if not any(group.search(title+" "+row["body"][:320]) for group in [UX,CAREER,BRAND,ART]):
+    if not any(group.search(title+" "+row["body"][:630]) for group in [UX,CAREER,BRAND,ART]):
+        return False
+    if row["source"].startswith("WorkBuddy") and not re.search(r"作品集|面试|求职|设计案例|交互设计",row["body"]):
         return False
     if row["channel"] in ("podcast","youtube") and len(TIMES.findall(row["body"]))<2 and len(row["body"]) < 450:
         return False
