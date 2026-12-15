@@ -1,0 +1,47 @@
+name: Publish and verify FolioLab
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: foliolab-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'casualsnail/foliolab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read the committed feed from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api 'repos/casualsnail/foliolab/contents/daily.json?ref=main' --jq .content | base64 -d > expected.json
+          jq -e '(.items | length >= 10) and (.archives | type == "array")' expected.json >/dev/null
+          echo "Checking $(jq -r '.items[0].added' expected.json)"
+      - name: Request a build of the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST repos/casualsnail/foliolab/pages/builds --silent
+      - name: Compare public data with the committed feed
+        run: |
+          set -euo pipefail
+          base=https://casualsnail.github.io/foliolab
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 12 "$base/daily.json?run=$GITHUB_RUN_ID-$i" -o live.json && cmp -s expected.json live.json; then
+              if curl -fsS --max-time 12 -H 'Cache-Control: no-cache' "$base/daily.json" -o public.json && cmp -s expected.json public.json; then
+                echo "Verified [FolioLab](https://casualsnail.github.io/foliolab/#library) · $(jq -r '.items[0].added' expected.json)" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 12
+          done
+          echo "::error::Pages did not serve the current feed in time"
+          exit 1
