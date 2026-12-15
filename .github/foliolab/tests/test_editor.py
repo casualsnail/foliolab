@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 from unittest import TestCase
-from curator.generate import validate
+from curator.generate import validate, media_context
 from curator.net import trusted, HOSTS
-from curator.selectors import urlkey, shortlist, choose
+from curator.selectors import urlkey, shortlist, choose, classify
 
 
 def example(**updates):
@@ -23,6 +23,29 @@ def draft(**updates):
 
 
 class EditorialTests(TestCase):
+    def test_match_source_and_note_topic(self):
+        interview = example(title="AI 产品设计师面试题拆解")
+        portfolio = example(title="How to build your design portfolio")
+        item = draft(category="设计方法")
+        self.assertEqual(classify(interview,item), "面试经验")
+        self.assertEqual(classify(portfolio,item), "设计方法")
+        item["title"] = "用三个项目整理品牌设计作品集"
+        self.assertEqual(classify(portfolio,item), "作品集")
+        self.assertEqual(classify(example(title="Case study on payment flows"),item), "设计方法")
+
+    def test_cite_only_matching_chapter(self):
+        item = draft(summary="这一集讨论了如何筛选案例的支撑材料。",evidence="Selecting supporting documents")
+        self.assertIn("12:46", media_context(example(),item))
+        self.assertNotIn("01:23", media_context(example(),item))
+        self.assertNotIn("12:46", media_context(example(),dict(item,evidence="designers discussed")))
+        self.assertEqual(media_context(example(channel="web"),item),item["summary"])
+        self.assertEqual(media_context(example(),dict(item,summary="甲"*170)),"甲"*170)
+
+    def test_prioritize_job_search_over_general_media(self):
+        first = example(title="UX portfolio review",channel="podcast")
+        other = example(title="Creating AI products",channel="podcast")
+        self.assertEqual(choose([other,first],[],2),first)
+
     def test_claims_and_grounding(self):
         self.assertIsNone(validate(example(),draft(),[]))
         for item in (draft(evidence="invented detail"),draft(useful=False),

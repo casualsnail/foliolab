@@ -7,7 +7,9 @@ from difflib import SequenceMatcher
 from urllib.parse import urlsplit, parse_qs
 from .net import trusted
 
-CAREER = re.compile(r"作品集|面试|面試|面经|求职|求職|招聘|简历|履歷|校招|portfolio|hiring|recruiter|job hunt|get hired|design interview|job search|design career|case stud|resume", re.I)
+INTERVIEW = re.compile(r"面试|面試|面经|面經|校招|招聘|hiring|recruiter|job interview|design(?:er)? interview|interview prep|whiteboard challenge|take.home assignment", re.I)
+PORTFOLIO = re.compile(r"作品集|portfolio", re.I)
+CAREER = re.compile(INTERVIEW.pattern + "|" + PORTFOLIO.pattern + r"|求职|求職|简历|履歷|job hunt|get hired|job search|design career|resume", re.I)
 UX = re.compile(r"\b(?:ux|ui|designers?|usability|accessibility|figma|interfaces?|wireframes?|prototype|interaction|typography|product design|design system|designing|user research|user experience)\b|体验|設計|交互|产品设计|可用性|界面|无障碍|易用性|设计师|动效|设计系统|改版|用户研究|用户测试|组件库|按钮|用户体验", re.I)
 BRAND = re.compile(r"brand identity|rebrand|branding|brand design|visual identity|identity system|typeface|wordmark|packaging|品牌|标志|字体设计|视觉识别|包装",re.I)
 ART = re.compile(r"motion design|art direction|campaign|graphic design|animation|illustrat|visual design|character design|创意|动画|插画|主视觉|海报|视觉设计|广告设计",re.I)
@@ -16,8 +18,17 @@ BAD = re.compile(r"[<>\\\x00-\x1f\u202a-\u202e\u2066-\u2069]|https?:|www\.|@|点
 TIMES = re.compile(r"(?<!\d)(?:\d{1,2}:)?\d{1,2}:[0-5]\d(?!\d)")
 SLOTS = [
     ("wechat",None), ("youtube",None), ("podcast",None),
-    (None,CAREER), (None,BRAND), (None,ART), (None,CAREER), (None,UX), (None,UX), (None,None)
+    (None,INTERVIEW), (None,BRAND), (None,ART), (None,PORTFOLIO), (None,UX), (None,UX), (None,CAREER)
 ]
+
+
+def classify(row, reply):
+    """Correct generic labels only when the original and the Chinese note agree."""
+    if reply["category"] == "设计方法":
+        for topic, label in [(INTERVIEW,"面试经验"),(PORTFOLIO,"作品集")]:
+            if topic.search(row["title"]) and topic.search(reply["title"]):
+                return label
+    return reply["category"]
 
 
 def norm(text):
@@ -112,6 +123,7 @@ def choose(queue, accepted, slot):
     channel,topic = SLOTS[slot]
     def score(row):
         return (int(channel == row["channel"] or bool(topic and topic.search(row["title"]))),
+                int(bool(channel and CAREER.search(row["title"]))),
                 int(not hosts[origin(row)]),int(row["channel"]=="web"))
     available = [x for x in queue if hosts[origin(x)] < 3 and
                  (len(hosts)>=5 or not hosts[origin(x)] or len(accepted)-len(hosts)<5) and
