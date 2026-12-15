@@ -38,6 +38,18 @@ def draft(row):
         return json.loads(json.load(response)["choices"][0]["message"]["content"])
 
 
+def edit_numbers(row, reply):
+    # Practice prompts should leave a blank for the reader's own measurement.
+    edited = dict(reply)
+    edited["action"] = re.sub(r"(?<!\d)\d+(?:[.,]\d+)?\s*[%％]", "（填实测值）%", reply["action"])
+    # Avoid turning an age range in an English source into one person's exact age.
+    ages = re.findall(r"\b(?:their|your|his|her|my|our|in\s+the)\s+([2-9]0)['’]?s\b",row["body"],re.I)
+    for age in set(ages):
+        for field in ("title","summary"):
+            edited[field] = re.sub(r"(?<!\d)"+age+r"岁(?!以上|以下|左右|出头|至|到)",age+"多岁",edited[field])
+    return edited
+
+
 def media_context(row, reply):
     """Point to a chapter only if the quoted evidence occurs in that chapter."""
     summary = reply["summary"].strip()
@@ -106,6 +118,8 @@ def compose(day,rows,history):
             for row,future in zip(batch,futures):
                 try:
                     result=future.result()
+                    if result.get("useful") is True:
+                        result=edit_numbers(row,result)
                     reason=validate(row,result,history+notes)
                 except Exception as exc:
                     reason=type(exc).__name__

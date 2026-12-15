@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from unittest import TestCase
-from curator.generate import validate, media_context
+from curator.generate import validate, media_context, edit_numbers
 from curator.net import trusted, HOSTS
 from curator.selectors import urlkey, shortlist, choose, classify
 
@@ -23,6 +23,17 @@ def draft(**updates):
 
 
 class EditorialTests(TestCase):
+    def test_avoid_false_precision_in_age_and_exercise_examples(self):
+        item = draft(title="40岁设计师的求职准备",summary="40岁以上和40岁设计师",
+                     action="在3个项目中标出提升了30%或减少了15.5％的具体证据。")
+        result = edit_numbers(example(body="designers in their 40s"),item)
+        self.assertEqual(result["title"],"40多岁设计师的求职准备")
+        self.assertEqual(result["summary"],"40岁以上和40多岁设计师")
+        self.assertEqual(result["action"].count("填实测值"),2)
+        self.assertIn("3个项目",result["action"])
+        self.assertNotIn("30%",result["action"])
+        self.assertEqual(edit_numbers(example(),item)["title"],item["title"])
+
     def test_match_source_and_note_topic(self):
         interview = example(title="AI 产品设计师面试题拆解")
         portfolio = example(title="How to build your design portfolio")
