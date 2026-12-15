@@ -1,0 +1,99 @@
+name: FolioLab daily
+run-name: FolioLab · ${{ inputs.preview && 'preview' || 'daily update' }}
+on:
+  schedule:
+    # Shanghai 09:00. At 10:37 recheck after a delayed or failed first run.
+    - cron: '0 1 * * *'
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Generate and check ten items, without publishing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foliolab-daily
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    if: github.repository == 'casualsnail/foliolab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    outputs:
+      day: ${{ steps.plan.outputs.day }}
+      needed: ${{ steps.plan.outputs.needed }}
+    env:
+      MODE: ${{ inputs.preview && 'preview' || 'live' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        name: Check existing entries and Shanghai date
+        run: |
+          day=$(TZ=Asia/Shanghai date +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          node .github/foliolab/pipeline.mjs plan "$RUNNER_TEMP/notes" "$day" "$MODE"
+      - name: Test source readers and editorial rules
+        if: steps.plan.outputs.needed == 'true'
+        working-directory: .github/foliolab
+        run: python3 -m unittest discover -s tests
+      - name: Load verified open model on this runner
+        if: steps.plan.outputs.needed == 'true'
+        run: bash .github/foliolab/model.sh
+      - name: Research public sources and write Chinese practice cards
+        if: steps.plan.outputs.needed == 'true'
+        working-directory: .github/foliolab
+        run: python3 -m curator.generate "${{ steps.plan.outputs.day }}" "$RUNNER_TEMP/notes"
+      - name: Validate claims, records and links
+        if: steps.plan.outputs.needed == 'true'
+        run: node .github/foliolab/pipeline.mjs check "$RUNNER_TEMP/notes" "${{ steps.plan.outputs.day }}" "$MODE"
+      - name: Preserve notes only, never source documents
+        if: always() && steps.plan.outputs.needed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: daily-notes
+          path: ${{ runner.temp }}/notes/batch.json
+          if-no-files-found: warn
+          retention-days: 2
+
+  commit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    needs: curate
+    if: "!inputs.preview && needs.curate.outputs.needed == 'true'"
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: daily-notes
+          path: ${{ runner.temp }}/notes
+      - name: Recheck history and fast-forward only the feed
+        env:
+          DAY: ${{ needs.curate.outputs.day }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          node .github/foliolab/pipeline.mjs publish "$RUNNER_TEMP/notes" "$DAY" live
+          git add -- daily.json
+          if [[ -d archive ]]; then git add -- archive/*.json; fi
+          if git diff --cached --name-only | grep -Ev '^(daily\.json|archive/[0-9]{4}-[0-9]{2}\.json)$'; then exit 1; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "FolioLab: add 10 design career notes for $DAY"
+          git push origin HEAD:refs/heads/main
+
+  website:
+    needs: [curate, commit]
+    if: >-
+      always() && !cancelled() && !inputs.preview && needs.curate.result == 'success' &&
+      (needs.commit.result == 'success' || needs.curate.outputs.needed == 'false')
+    permissions:
+      contents: read
+      pages: write
+    uses: ./.github/workflows/foliolab-pages.yml
